@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stacks — Ask your documents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR : THE SHELF ============ -->
+  <aside class="shelf">
+    <div class="shelf-header">
+      <div class="wordmark">
+        <span class="wordmark-num">§</span>
+        <span>Stacks</span>
+      </div>
+      <p class="tagline">A reading room for your documents</p>
+    </div>
+
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md" multiple hidden />
+      <div class="upload-inner">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5"/>
+          <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+        </svg>
+        <p><strong>Accession new material</strong><br/>PDF · DOCX · TXT · MD</p>
+      </div>
+    </div>
+    <div id="uploadStatus" class="upload-status"></div>
+
+    <div class="catalog-label">
+      <span>Card Catalog</span>
+      <button id="clearAllBtn" class="text-btn" title="Remove all documents">clear</button>
+    </div>
+
+    <ul class="doc-list" id="docList">
+      <li class="doc-empty">No holdings yet. Add a document to begin.</li>
+    </ul>
+
+    <div class="shelf-footer">
+      <div class="status-row">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Checking connection…</span>
+      </div>
+      <button id="newSessionBtn" class="text-btn">new conversation</button>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN : THE READING TABLE ============ -->
+  <main class="reading-room">
+
+    <div class="chat-scroll" id="chatScroll">
+      <div class="welcome" id="welcome">
+        <span class="eyebrow">Reading Room</span>
+        <h1>What would you like to know?</h1>
+        <p>Add a document on the left, then ask a question. Every answer arrives with its
+           sources pulled and stamped below it, like a citation slip from the stacks.</p>
+      </div>
+    </div>
+
+    <form class="composer" id="composerForm">
+      <textarea
+        id="queryInput"
+        placeholder="Ask a question about your documents…"
+        rows="1"
+        autocomplete="off"
+      ></textarea>
+      <button type="submit" id="sendBtn" aria-label="Send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14m0 0-6-6m6 6-6 6"/>
+        </svg>
+      </button>
+    </form>
+  </main>
+</div>
+
+<template id="sourceCardTemplate">
+  <div class="index-card">
+    <div class="index-card-top">
+      <span class="call-number"></span>
+      <span class="similarity"></span>
+    </div>
+    <p class="card-source-name"></p>
+    <p class="card-snippet"></p>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
